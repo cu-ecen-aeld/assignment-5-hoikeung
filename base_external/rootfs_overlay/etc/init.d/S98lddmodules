@@ -1,0 +1,19 @@
+#!/bin/sh
+ 
+case "$1" in
+  start)
+    echo "Loading ldd package"
+    scull_load
+    module_load faulty
+    modprobe hello
+    ;;
+  stop)
+    scull_unload
+    module_unload faulty
+    modprobe -r hello
+    ;;
+  *)
+    echo "ldd package"
+    echo "$0" "$1"
+    exit 1
+esac
